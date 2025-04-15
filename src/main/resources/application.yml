@@ -8,7 +8,7 @@ spring:
     compose:
       enabled: false
 springdoc:
-  default-produces-media-type: application/json
+  default-produces-media-type: application/json0
 
 server:
   servlet:

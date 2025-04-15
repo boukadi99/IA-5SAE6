@@ -138,7 +138,7 @@ public class AuthenticationService {
         var claims = new HashMap<String, Object>();
         var user = ((User)auth.getPrincipal());
         claims.put("fullName", user.fullName());
-        var jwtToken = jwtService.generateToken(claims, user);
+        var jwtToken = jwtService.generateToken(claims, user, user.getId());
         return AuthenticationResponse.builder()
                 .token(jwtToken).build();
     }

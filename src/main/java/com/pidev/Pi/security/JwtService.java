@@ -50,6 +50,11 @@ public class JwtService {
         return buildToken(claims, userDetails, jwtExpiration);
     }
 
+    public String generateToken(Map<String, Object> claims, UserDetails userDetails, Long userId) {
+        claims.put("userId", userId);
+        return buildToken(claims, userDetails, jwtExpiration);
+    }
+
     private String buildToken(
             Map<String, Object> extraClaims,
             UserDetails userDetails,
