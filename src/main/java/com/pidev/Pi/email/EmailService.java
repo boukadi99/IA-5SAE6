@@ -65,7 +65,7 @@ public class EmailService {
         mailSender.send(mimeMessage);
     }
 
-    public void sendEmail(String to, String subject, String body) {
+   /* public void sendEmail(String to, String subject, String body) {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
@@ -89,5 +89,5 @@ public class EmailService {
         } catch (MessagingException e) {
             throw new IllegalStateException("Failed to send email", e);
         }
-    }
+    }*/
 }

@@ -31,6 +31,14 @@ import java.util.List;
         service.registerProf(request);
         return ResponseEntity.accepted().build();
     }
+    @PostMapping("/registerAdmin")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public ResponseEntity<?> registerAdmin
+            (@RequestBody @Valid RegistrationRequest request
+            ) throws Throwable {
+        service.registerAdmin(request);
+        return ResponseEntity.accepted().build();
+    }
 
     @PostMapping("/registerEtudiant")
     @ResponseStatus(HttpStatus.ACCEPTED)

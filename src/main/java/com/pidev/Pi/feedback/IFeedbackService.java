@@ -11,4 +11,9 @@ public interface IFeedbackService {
     Feedback getFeedbackById(Long id);
     Feedback updateFeedback(Long id, Feedback feedback);
     void deleteFeedback(Long id);
+    Feedback validateFeedback(Long id) ;
+    List<Feedback> getAllFeedbacksValide();
+    Feedback addFeedbackMots(Feedback feedback, Long userId);
+
+    String generateResponseFromGemini(Long feedbackid);
 }
