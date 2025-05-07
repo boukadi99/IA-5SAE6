@@ -19,11 +19,15 @@ public class Feedback {
 
     @Column(nullable = false)
     private String content;
-
+    @Column(nullable = false)
+    private boolean valide; // Ajout de l'attribut
     private int rating; // You can set a range (e.g., 1-5)
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    @Column(nullable = false)
+    private boolean anonymous; // Ajout de l'attribut
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
@@ -32,6 +36,7 @@ public class Feedback {
     @PrePersist
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
+
     }
 }
 

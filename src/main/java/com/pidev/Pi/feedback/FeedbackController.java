@@ -20,12 +20,23 @@ public class FeedbackController {
 
     @PostMapping("/add/{userId}")
     public ResponseEntity<Feedback> addFeedback(@RequestBody Feedback feedback, @PathVariable Long userId) {
-        return ResponseEntity.ok(feedbackService.addFeedback(feedback, userId));
+        return ResponseEntity.ok(feedbackService.addFeedbackMots(feedback, userId));
     }
+
+    @GetMapping("/gemini-response/{id}")
+    public ResponseEntity<String> getGeminiResponse(@PathVariable Long id) {
+        String response = feedbackService.generateResponseFromGemini(id);
+        return ResponseEntity.ok(response);
+    }
+
 
     @GetMapping("/all")
     public ResponseEntity<List<Feedback>> getAllFeedbacks() {
         return ResponseEntity.ok(feedbackService.getAllFeedbacks());
+    }
+    @GetMapping("/allValide")
+    public ResponseEntity<List<Feedback>> getAllFeedbacksValide() {
+        return ResponseEntity.ok(feedbackService.getAllFeedbacksValide());
     }
 
     @GetMapping("/{id}")
@@ -42,6 +53,12 @@ public class FeedbackController {
     public ResponseEntity<Void> deleteFeedback(@PathVariable Long id) {
         feedbackService.deleteFeedback(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/validate/{id}")
+    public ResponseEntity<Feedback> validateFeedback(@PathVariable Long id) {
+        Feedback validated = feedbackService.validateFeedback(id);
+        return ResponseEntity.ok(validated);
     }
 }
 

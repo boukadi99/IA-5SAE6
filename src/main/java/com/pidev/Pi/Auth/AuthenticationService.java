@@ -61,6 +61,28 @@ public class AuthenticationService {
         sendValidationEmail(user);
     }
 
+    public void registerAdmin (RegistrationRequest request) throws Throwable {
+        if (!request.getPassword().equals(request.getConfirmPassword())) {
+            throw new IllegalArgumentException("Passwords do not match");
+        }
+
+        var userRole = roleRepository.findByName("ADMIN")
+                .orElseThrow(() -> new IllegalStateException("ROLE USER was not initialized"));
+
+        var user = User.builder()
+                .firstname(request.getFirstname())
+                .lastname(request.getLastname())
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .accountLocked(false)
+                .enabled(false)
+                .role(userRole)
+                .build();
+
+        userRepository.save(user);
+        sendValidationEmail(user);
+    }
+
     public List<User> getAllUsers() {
         return userRepository.findAll();
 
