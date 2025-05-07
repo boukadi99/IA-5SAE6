@@ -1,0 +1,12 @@
+<div class="rate-company-container">
+    <h2>Rate {{ companyName }}</h2>
+    <div class="stars">
+      <span *ngFor="let star of [1, 2, 3, 4, 5]" (click)="selectRating(star)">
+        {{ star <= selectedRating ? '★' : '☆' }}
+      </span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" (click)="goBack()">Cancel</button>
+      <button class="btn btn-primary" (click)="submitRating()">Submit</button>
+    </div>
+  </div>

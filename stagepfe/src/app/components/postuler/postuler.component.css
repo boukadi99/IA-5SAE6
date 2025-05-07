@@ -1,0 +1,101 @@
+/* Overall form styling */
+.candidature-form {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .form-heading {
+    text-align: center;
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  
+  /* Form group styling for each field */
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  label {
+    font-size: 1em;
+    color: #555;
+    display: block;
+    margin-bottom: 8px;
+  }
+  
+  /* Input styling */
+  .form-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    color: #555;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .form-input:focus {
+    border-color: #4CAF50; /* Green on focus */
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3); /* Soft green glow */
+    outline: none;
+  }
+  
+  /* File input styling */
+  input[type="file"] {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+  }
+  
+  input[type="file"]:focus {
+    border-color: #4CAF50;
+  }
+  
+  /* Submit button styling */
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50;  /* Green */
+    color: white;
+    border: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .submit-btn:hover {
+    background-color: #45a049;  /* Darker Green */
+  }
+  
+  .submit-btn:active {
+    background-color: #388e3c;  /* Even darker green */
+    transform: translateY(2px);
+  }
+  
+  /* Responsive design for small screens */
+  @media (max-width: 600px) {
+    .candidature-form {
+      padding: 20px;
+      margin: 10px;
+    }
+  
+    .form-heading {
+      font-size: 1.5em;
+    }
+  
+    .form-input, .submit-btn {
+      font-size: 1em;
+    }
+  }
+  

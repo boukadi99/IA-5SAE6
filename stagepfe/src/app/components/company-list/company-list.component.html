@@ -1,0 +1,91 @@
+<!-- Header -->
+<header class="header-area header-sticky">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="main-nav">
+          <a href="index.html" class="logo">CODING FACTORY</a>
+          <ul class="nav">
+            <li class="scroll-to-section"><a href="#top" class="active">HOME</a></li>
+            <li><a routerLink="/stages">OFFRES STAGE</a></li>
+            <li class="scroll-to-section"><a href="#apply">APPLY NOW</a></li>
+            <li class="has-sub">
+              <a href="javascript:void(0)">PAGES</a>
+              <ul class="sub-menu">
+                <li><a href="meetings.html">Upcoming Meetings</a></li>
+                <li><a href="meeting-details.html">Meeting Details</a></li>
+              </ul>
+            </li>
+            <li class="scroll-to-section"><a href="#courses">COURSES</a></li> 
+            <li class="scroll-to-section"><a href="#contact">CONTACT US</a></li> 
+          </ul>        
+          <a class='menu-trigger'>
+            <span>Menu</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Company List Section -->
+<section class="company-list-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>COMPANY LIST</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="controls-container">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchQuery" (input)="filterCompanies()" 
+               placeholder="Search by company name..." class="search-input">
+        <i class="fas fa-search"></i>
+      </div>
+
+      <div class="sort-box">
+        <label>Sort By:</label>
+        <select [(ngModel)]="selectedSortOption" (change)="sortCompanies()" class="sort-select">
+          <option value="name">Name</option>
+          <option value="averageRating">Average Rating</option>
+          <option value="numberOfEmployees">Number of Employees</option>
+          <option value="yearOfEstablishment">Year of Establishment</option>
+        </select>
+      </div>
+
+      <a [routerLink]="['/rate-companies']" class="rate-button">
+        <i class="fas fa-star"></i> Rate a Company
+      </a>
+    </div>
+
+    <div class="company-table-container">
+      <table class="company-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Average Rating</th>
+            <th>Employees</th>
+            <th>Established</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let company of filteredCompanies">
+            <td>{{ company.name }}</td>
+            <td>
+              <span class="rating-badge" [ngClass]="getRatingClass(company.averageRating)">
+                {{ company.averageRating !== null ? (company.averageRating | number:'1.1-1') : 'N/A' }}
+              </span>
+            </td>
+            <td>{{ company.numberOfEmployees | number }}</td>
+            <td>{{ company.yearOfEstablishment | date:'yyyy' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <p>Copyright © 2023 CODING FACTORY. All Rights Reserved.</p>
+</div>

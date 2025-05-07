@@ -1,0 +1,165 @@
+<!-- Header (Same as Homepage) -->
+<header class="header-area header-sticky">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="main-nav">
+          <a href="index.html" class="logo">Coding Factory</a>
+          <ul class="nav">
+            <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
+            <li><a routerLink="/stages">Offres Stage</a></li>
+            <li class="scroll-to-section"><a href="#apply">Apply Now</a></li>
+            <li class="has-sub">
+              <a href="javascript:void(0)">Pages</a>
+              <ul class="sub-menu">
+                <li><a href="meetings.html">Upcoming Meetings</a></li>
+                <li><a href="meeting-details.html">Meeting Details</a></li>
+              </ul>
+            </li>
+            <li class="scroll-to-section"><a href="#courses">Courses</a></li> 
+            <li class="scroll-to-section"><a href="#contact">Contact Us</a></li> 
+          </ul>        
+          <a class='menu-trigger'>
+            <span>Menu</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content Section -->
+<section class="upcoming-meetings" id="internships">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="section-heading">
+          <h2>Internship Opportunities</h2>
+        </div>
+      </div>
+
+      <!-- Search and Companies Button Row -->
+      <div class="col-lg-12">
+        <div class="row" style="margin-bottom: 30px;">
+          <div class="col-md-6">
+            <input 
+              type="text" 
+              [(ngModel)]="searchQuery" 
+              (input)="filterStages()" 
+              placeholder="Search for internships..." 
+              class="search-input"
+              style="
+                padding: 12px 20px;
+                font-size: 14px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                width: 100%;
+                max-width: 500px;
+              "
+            />
+          </div>
+          <div class="col-md-6 text-right">
+            <!-- Add location button -->
+            <button 
+              (click)="getLocation()" 
+              class="main-button"
+              style="
+                background: #3498db;
+                color: white;
+                border: none;
+                padding: 12px 25px;
+                border-radius: 8px;
+                font-weight: 500;
+                transition: all 0.3s;
+                margin-right: 10px;
+              "
+              onmouseover="this.style.backgroundColor='#2980b9'"
+              onmouseout="this.style.backgroundColor='#3498db'"
+            >
+              <span style="margin-right: 8px;">📍</span> Show Distances
+            </button>
+            
+            <!-- Existing Companies button -->
+            <button 
+              routerLink="/companies" 
+              class="main-button"
+              style="
+                background: #2c3e50;
+                color: white;
+                border: none;
+                padding: 12px 25px;
+                border-radius: 8px;
+                font-weight: 500;
+                transition: all 0.3s;
+              "
+              onmouseover="this.style.backgroundColor='#1a252f'"
+              onmouseout="this.style.backgroundColor='#2c3e50'"
+            >
+              <span style="margin-right: 8px;">🏢</span> Check Companies
+            </button>
+          </div>
+        </div>
+        
+        <!-- Location status message -->
+        <div *ngIf="locationStatus" class="location-status">
+          {{ locationStatus }}
+        </div>
+      </div>
+
+      <!-- Internship Listings -->
+      <div *ngFor="let stage of filteredStages" class="col-lg-6">
+        <div class="meeting-item">
+        
+          <div class="down-content">
+            <h4>{{ stage.title }} - {{ stage.company }}</h4>
+            
+            <!-- Location with distance if available -->
+            <div style="display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 10px;">
+              <p style="margin-bottom: 0; margin-right: 15px;"><strong>Location:</strong> {{ stage.location }}</p>
+              <span *ngIf="stage.distance !== undefined && stage.distance !== null" class="distance-badge">
+                {{ stage.distance }} km away
+              </span>
+            </div>
+            
+            <p><strong>Start Date:</strong> {{ formatDate(stage.startDate) }}</p>
+            <p><strong>End Date:</strong> {{ formatDate(stage.endDate) }}</p>
+            
+            <div class="description-box">
+              <p><strong>Description:</strong> {{ stage.description }}</p>
+            </div>
+
+            <div class="button-group" style="margin-top: 20px;">
+              <div class="main-button-red" style="display: inline-block;">
+                <a (click)="postuler(stage.id)">Apply Now</a>
+              </div>
+              <button 
+                (click)="openLocationInMaps(stage.company, stage.location)"
+                class="map-button"
+                style="
+                  background: #28a745;
+                  color: white;
+                  border: none;
+                  padding: 10px 15px;
+                  border-radius: 5px;
+                  margin-left: 10px;
+                  cursor: pointer;
+                  transition: all 0.3s;
+                "
+                onmouseover="this.style.backgroundColor='#218838'"
+                onmouseout="this.style.backgroundColor='#28a745'"
+              >
+                🗺️ View in Maps
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer (Same as Homepage) -->
+<div class="footer">
+  <p>Copyright © 2022 Edu Meeting Co., Ltd. All Rights Reserved. 
+    <br>Design: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a></p>
+</div>

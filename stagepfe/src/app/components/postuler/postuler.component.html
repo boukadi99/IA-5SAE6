@@ -1,0 +1,33 @@
+<h2 class="form-heading">Postuler pour le stage</h2>
+
+<form (ngSubmit)="submitForm()" enctype="multipart/form-data" class="candidature-form">
+  <div class="form-group">
+    <label for="email">Email:</label>
+    <input 
+      type="email" 
+      id="email" 
+      [(ngModel)]="candidature.email" 
+      name="email" 
+      required 
+      class="form-input"
+      pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+      #email="ngModel" 
+    >
+    <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-message">
+      <div *ngIf="email.errors?.['required']">Email is required.</div>
+      <div *ngIf="email.errors?.['pattern']">Please enter a valid email address.</div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="studentId">Student ID:</label>
+    <input type="text" id="studentId" [(ngModel)]="candidature.studentId" name="studentId" required class="form-input">
+  </div>
+
+  <div class="form-group">
+    <label for="cv">CV (Upload PDF):</label>
+    <input type="file" id="cv" (change)="onFileSelected($event)" name="cv" accept=".pdf" required class="form-input">
+  </div>
+
+  <button type="submit" class="submit-btn" [disabled]="email.invalid || !candidature.email || !candidature.studentId || !candidature.cv">Envoyer la candidature</button>
+</form>
