@@ -14,6 +14,8 @@ export class StageListComponent implements OnInit {
   stages: any[] = [];
   filteredStages: any[] = [];
   searchQuery: string = '';
+  showStages: boolean = true; // control visibility of the internships section for timed display
+  private _hideTimeout: any = null;
   
   // Add properties for geolocation
   userLocation: { lat: number, lng: number } | null = null;
@@ -33,9 +35,10 @@ export class StageListComponent implements OnInit {
   ngOnInit(): void {
     this.stageService.getStages().subscribe(data => {
       this.stages = data;
-      this.filteredStages = data; // Initialize filteredStages to show all stages initially
+      this.filteredStages = data; // show all stages initially
     });
   }
+
 
   formatDate(date: string): string {
     return this.datePipe.transform(date, 'yyyy-MM-dd') || ''; 

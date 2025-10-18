@@ -26,7 +26,7 @@ export class RateCompaniesComponent implements OnInit {
 
   // Fetch company names from backend
   loadCompanyNames(): void {
-    this.http.get<string[]>('http://localhost:8080/companies/fetch-from-internships').subscribe(
+  this.http.get<string[]>('http://localhost:8080/companies/fetch-from-internships').subscribe(
       (data) => {
         this.companies = data.map((name) => ({ name }));  // Map the data into the desired format
       },
@@ -41,7 +41,7 @@ export class RateCompaniesComponent implements OnInit {
     if (this.selectedCompany && this.rating !== null && this.rating >= 1 && this.rating <= 5) {
       const params = new HttpParams().set('rating', this.rating.toString());
 
-      this.http.post(`http://localhost:8080/companies/${this.selectedCompany}/rate`, params)
+  this.http.post(`http://localhost:8080/companies/${this.selectedCompany}/rate`, params)
         .subscribe(
           (response) => {
             console.log(`Rating submitted for ${this.selectedCompany}: ${this.rating}`);

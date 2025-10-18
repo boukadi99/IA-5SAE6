@@ -32,8 +32,8 @@
       formData.append('cv', this.candidature.cv); // Attach the file
       formData.append('stageId', this.stageId.toString()); // Add stageId
 
-      // Send form data to Spring Boot API
-      this.http.post('http://localhost:8080/application/addApplication', formData).subscribe(
+  // Send form data to Spring Boot API
+  this.http.post('http://localhost:8080/application/addApplication', formData).subscribe(
         (response) => {
           console.log('Candidature submitted:', response);
           alert('Candidature envoyée avec succès!');

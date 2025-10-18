@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class RatingService {
-  private apiUrl = 'http://localhost:8080/companies'; // Base URL for the backend API
+  private apiUrl = '/companies'; // Base URL for the backend API (use relative path so dev server proxy works)
 
   constructor(private http: HttpClient) {}
 

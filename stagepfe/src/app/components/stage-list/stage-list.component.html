@@ -107,7 +107,8 @@
       </div>
 
       <!-- Internship Listings -->
-      <div *ngFor="let stage of filteredStages" class="col-lg-6">
+        <ng-container *ngIf="showStages">
+          <div *ngFor="let stage of filteredStages" class="col-lg-6">
         <div class="meeting-item">
         
           <div class="down-content">
@@ -153,7 +154,8 @@
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </ng-container>
     </div>
   </div>
 </section>
